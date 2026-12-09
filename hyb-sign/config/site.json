@@ -66,6 +66,13 @@
       "availWidth": 1920,
       "availHeight": 1053,
       "colorDepth": 24
-    }
+    },
+    "timezone": "Europe/Bucharest"
+  },
+  "egress": {
+    "allowCountries": [
+      "RO",
+      "JP"
+    ]
   }
 }

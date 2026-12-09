@@ -46,6 +46,8 @@ fs.mkdirSync(LOG_DIR, { recursive: true });
 fs.mkdirSync(PROFILE_DIR, { recursive: true });
 
 const cfg = loadConfig(CONFIG_PATH);
+// 讓瀏覽器時區跟出口國一致（可用 BROWSER_TZ 覆寫）
+if (!process.env.BROWSER_TZ) process.env.BROWSER_TZ = cfg.fingerprint?.timezone || 'Asia/Tokyo';
 
 // 允許用 BASE_URL 臨時覆寫站點（不動 config 檔）
 if (process.env.BASE_URL) {
