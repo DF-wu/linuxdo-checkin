@@ -91,3 +91,18 @@ scheduler (每日窗口隨機點)
 1. 在住宅/當地 IP 出口跑 `node src/index.mjs --dry --force --with-cookies data/cookies-cdk.tsv`
 2. `loggedIn=true` + `hasButton=true` 後放行排程
 3. 如站點改版，更新 `config/site.json` 的 `login`/`checkin` 選擇器
+
+### 2.4 羅馬尼亞出口實測（2026-12-09）
+
+使用 `gluetun-romania`（85.204.124.92, Bucharest, AS9009 M247 Europe SRL）：
+
+```
+[egress-check] {"ok":true,"country":"RO","ip":"85.204.124.92","org":"AS9009 M247 Europe SRL"}
+[http-error] {"status":403}
+[challenge-result] {"state":"timeout","title":"访问已被拦截"}
+```
+
+同樣是 Cloudflare WAF 直接 block，**不是** challenge 未解。搭配真 Chrome 158 + 7 顆
+Auth.js/站點 cookie 仍 403 → 攔截條件是 **IP 所屬 ASN（資料中心）**，與瀏覽器指紋無關。
+
+可通行出口只剩：住宅寬頻、行動網路，或該站放行的地區 ISP。
