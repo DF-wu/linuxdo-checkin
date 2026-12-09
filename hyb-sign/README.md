@@ -1,7 +1,7 @@
 # hyb-sign — 反偵測、低頻、全流量走 VPN 的簽到系統
 
 以 **真·headful Google Chrome**（Xvfb）+ **patchright** 驅動 + **seed 化指紋層**，取代 headless/DrissionPage 指紋，通過 cloudream（`wsidchk` 型）JS challenge，
-並把「對站點的通訊量」壓到 **每次 1 個 document 導航 + 1 次簽到動作**；所有對外流量強制經 axolotl 的 `gluetun-jp` 出口。
+並把「對站點的通訊量」壓到 **每次 1 個 document 導航 + 1 次簽到動作**；所有對外流量強制經 axolotl 的 `gluetun-romania` 出口（`VPN_CONTAINER` 可切換）。
 
 ---
 
@@ -25,7 +25,7 @@
 
 ```
 ┌─ axolotl ─────────────────────────────────────────────┐
-│  gluetun-jp (WireGuard/Surfshark, JP)                 │
+│  gluetun-romania (WireGuard, RO)                 │
 │    └─ netns ── hyb-checkin 容器                        │
 │         ├─ Xvfb :99  →  Chromium (headful)            │
 │         ├─ gost 127.0.0.1:8888 (本容器專用出口)        │
@@ -38,7 +38,7 @@
         ▲ systemd --user timer (10min) 看門狗：gluetun 換 netns 就重建容器
 ```
 
-- **不暴露本機 WAN IP**：容器 `network_mode: container:gluetun-jp`，本身沒有對外介面；啟動時先 `assertEgress()` 取 `ipinfo.io`，
+- **不暴露本機 WAN IP**：容器 `network_mode: container:gluetun-romania`，本身沒有對外介面；啟動時先 `assertEgress()` 取 `ipinfo.io`，
   非 JP / 非允許 ASN 就 `exit 2` 拒絕連站（6 小時快取）。
 - **不頻繁存取**：一天一次（`schedule.window` 內隨機 + 0–120s 抖動）；今日成功 → 之後零請求直接跳過；冷卻期 120 分鐘。
 
@@ -61,7 +61,7 @@
 `patchright` 的 `page.evaluate` 落在**隔離世界**，看不到頁面主世界的補丁；自檢因此改由 `addInitScript` 在主世界執行，
 結果寫進 `document.documentElement.dataset.audit`，Node 端 `getAttribute` 讀回，零額外請求。
 
-實測（真 Chrome 158 / Xvfb / 容器內 / 經 gluetun-jp）：
+實測（真 Chrome 158 / Xvfb / 容器內 / 經 gluetun-romania）：
 
 ```
 === AUDIT 18/18 (https://hyb.io/login) ===
@@ -118,7 +118,7 @@ docker logs -f hyb-checkin
 
 本機（除錯/回歸）：`deploy/final-verify.sh`（18 項自檢）、`deploy/mock-regress.sh`（本地 mock 端到端）。
 
-現況：`hyb-checkin`（`restart unless-stopped`）常駐；`hyb-checkin-watchdog.timer` 每 10 分鐘確認它仍掛在**當前** `gluetun-jp` 的 netns。
+現況：`hyb-checkin`（`restart unless-stopped`）常駐；`hyb-checkin-watchdog.timer` 每 10 分鐘確認它仍掛在**當前** `gluetun-romania` 的 netns。
 
 ---
 
