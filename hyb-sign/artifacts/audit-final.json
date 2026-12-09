@@ -1,0 +1,99 @@
+{
+  "ts": "2026-12-08T08:06:38.903Z",
+  "url": "https://hyb.io/login",
+  "title": "Transports Collectifs - MRC de Maskinongé",
+  "passed": 18,
+  "total": 18,
+  "items": [
+    {
+      "id": "init-script",
+      "ok": true,
+      "detail": "v1"
+    },
+    {
+      "id": "webdriver",
+      "ok": true,
+      "detail": "webdriver=false"
+    },
+    {
+      "id": "ua-headless",
+      "ok": true,
+      "detail": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Sa"
+    },
+    {
+      "id": "ua-ch-brand",
+      "ok": true,
+      "detail": "Chromium|Not.A/Brand|Google Chrome"
+    },
+    {
+      "id": "plugins",
+      "ok": true,
+      "detail": "len=5 ctor=PluginArray"
+    },
+    {
+      "id": "chrome-runtime",
+      "ok": true,
+      "detail": "object"
+    },
+    {
+      "id": "permissions",
+      "ok": true,
+      "detail": "prompt/default"
+    },
+    {
+      "id": "webgl",
+      "ok": true,
+      "detail": "Google Inc. (Intel) / ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (KBL GT2), OpenGL 4.6 (Core Profile) Mesa 23.2.1)"
+    },
+    {
+      "id": "canvas-stable",
+      "ok": true,
+      "detail": "stable=true hash=2764622037"
+    },
+    {
+      "id": "audio",
+      "ok": true,
+      "detail": "bins=1024 ctx=running"
+    },
+    {
+      "id": "iframe",
+      "ok": true,
+      "detail": "wd=false plugins=5"
+    },
+    {
+      "id": "timezone",
+      "ok": true,
+      "detail": "Asia/Tokyo"
+    },
+    {
+      "id": "geometry",
+      "ok": true,
+      "detail": "screen=1920x1080 inner=1440x900 outer=1448x1031"
+    },
+    {
+      "id": "webrtc-no-leak",
+      "ok": true,
+      "detail": "cands=0 priv=none"
+    },
+    {
+      "id": "toString",
+      "ok": true,
+      "detail": "function get webdriver() { [native code] }"
+    },
+    {
+      "id": "storage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "languages",
+      "ok": true,
+      "detail": "zh-TW,zh,en"
+    },
+    {
+      "id": "connection",
+      "ok": true,
+      "detail": "rtt=50"
+    }
+  ]
+}

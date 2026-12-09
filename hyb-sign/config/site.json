@@ -1,0 +1,71 @@
+{
+  "name": "hybgzs",
+  "baseUrl": "https://cdk.hybgzs.com",
+  "timezone": "Asia/Taipei",
+  "login": {
+    "url": "https://cdk.hybgzs.com/",
+    "username": "ENV:SITE_USER",
+    "password": "ENV:SITE_PASS",
+    "loggedInSelector": "a[href*=signout],a[href*=logout],a[href*=sign-out],[class*=avatar],a[href*=\"/dashboard\"]"
+  },
+  "checkin": {
+    "url": "https://cdk.hybgzs.com/dashboard",
+    "buttonText": [
+      "签到",
+      "簽到",
+      "每日签到",
+      "每日簽到",
+      "打卡",
+      "签到领取",
+      "领取今日奖励",
+      "立即签到"
+    ],
+    "doneText": [
+      "已签到",
+      "已簽到",
+      "今日已签到",
+      "今日已簽到",
+      "明天再来",
+      "明天再來",
+      "已经签到",
+      "今日签到已完成"
+    ],
+    "waitAfterClickMs": 3200
+  },
+  "budget": {
+    "maxRequests": 24,
+    "maxRetries": 1,
+    "maxChallengeBeats": 6
+  },
+  "schedule": {
+    "minIntervalHours": 20,
+    "window": "07:30-11:30",
+    "randomDelayMinutes": 90
+  },
+  "challenge": {
+    "timeoutMs": 60000,
+    "pollMs": 1200,
+    "retries": 1
+  },
+  "fingerprint": {
+    "seed": "hyb-sign-v1",
+    "languages": [
+      "zh-TW",
+      "zh",
+      "en"
+    ],
+    "hardwareConcurrency": 8,
+    "deviceMemory": 8,
+    "webgl": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (KBL GT2), OpenGL 4.6 (Core Profile) Mesa 23.2.1)"
+    },
+    "screen": {
+      "width": 1920,
+      "height": 1080,
+      "availWidth": 1920,
+      "availHeight": 1053,
+      "colorDepth": 24
+    }
+  }
+}
