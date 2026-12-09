@@ -2,7 +2,7 @@
 # 看門狗：gluetun 重啟會換 netns/IP，導致 checkin 容器斷線；偵測後重建。
 set -e
 NAME=hyb-checkin
-VPN=gluetun-jp
+VPN="${VPN_CONTAINER:-gluetun-romania}"
 VPN_ID=$(docker inspect -f '{{.Id}}' "$VPN" 2>/dev/null || true)
 [ -z "$VPN_ID" ] && { echo "vpn-missing"; exit 0; }
 CUR=$(docker inspect -f '{{.HostConfig.NetworkMode}}' "$NAME" 2>/dev/null || true)

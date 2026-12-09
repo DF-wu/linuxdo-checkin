@@ -1,0 +1,21 @@
+services:
+  hyb-checkin:
+    build: .
+    image: hyb-sign:latest
+    container_name: hyb-checkin
+    restart: unless-stopped
+    # 直接寄生在 gluetun-romania 的 netns（可用 VPN_CONTAINER 覆寫）：所有流量走 VPN，容器本身無對外介面
+    network_mode: "container:${VPN_CONTAINER:-gluetun-romania}"
+    environment:
+      CHAIN_PROXY: "http://hyb:${GOST_PASS}@127.0.0.1:8888"
+      SITE_USER: "${SITE_USER}"
+      SITE_PASS: "${SITE_PASS}"
+      CONFIG: "/app/config/site.json"
+      QUIET: "0"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+      - ./artifacts:/app/artifacts
+    shm_size: "512m"
+    security_opt: ["no-new-privileges:true"]
